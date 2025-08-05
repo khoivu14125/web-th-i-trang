@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ người dùng | NORTHSIDE CREW</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="shortcut icon" href="LOGI NORTHSIDE CREW.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+    }
+
+    .profile-container {
+      max-width: 600px;
+      margin: 100px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+
+    .profile-details p {
+      font-size: 18px;
+      color: #333;
+      margin: 10px 0;
+    }
+
+    .logout-btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #e74c3c;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo_header">
+      <a href="index.html" class="logo_Northside">NORTHSIDE CREW</a>
+    </div>
+    <ul class="navigate_header">
+      <li><a href="index.html" class="title_header">HOME</a></li>
+      <li><a href="src/Top.html" class="title_header">TOP</a></li>
+      <li><a href="src/Bottom.html" class="title_header">BOTTOM</a></li>
+      <li><a href="src/Accessories.html" class="title_header">ACCESSORIES</a></li>
+      <li><a href="src/Sale.html" class="title_header">SALE</a></li>
+    </ul>
+    <ul class="tools_header">
+      <li><a href="src/Register.html"><i class="fa-solid fa-user"></i></a></li>
+      <li><a href="src/Cart.html"><i class="fa-solid fa-briefcase icon_while"></i></a></li>
+      <li><i class="fa-solid fa-magnifying-glass icon_while"></i></li>
+    </ul>
+  </header>
+
+  <!-- Profile Section -->
+  <div class="profile-container">
+    <h1>Hồ sơ của bạn</h1>
+    <div class="profile-details">
+      <p><strong>Họ và tên:</strong> <span id="userName">Chưa xác định</span></p>
+      <p><strong>Email:</strong> <span id="userEmail">Chưa xác định</span></p>
+    </div>
+    <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // Lấy thông tin người dùng đã lưu khi đăng ký
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    // Nếu có thông tin thì hiển thị
+    if (user && user.fullName && user.email) {
+      document.getElementById("userName").textContent = user.fullName;
+      document.getElementById("userEmail").textContent = user.email;
+    } else {
+      // Nếu chưa đăng nhập thì chuyển về trang đăng ký
+      alert("Vui lòng đăng nhập trước.");
+      window.location.href = "src/Register.html";
+    }
+
+    // Hàm đăng xuất
+    function logout() {
+      localStorage.removeItem("user");
+      alert("Bạn đã đăng xuất.");
+      window.location.href = "src/Register.html";
+    }
+  </script>
+</body>
+</html>

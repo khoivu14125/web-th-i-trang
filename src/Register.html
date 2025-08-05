@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORTHSIDE CREW - Đăng nhập / Đăng ký</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../home.css">
+    <link rel="stylesheet" href="../src/css/Register.css">
+    <link rel="shortcut icon" href="../LOGI NORTHSIDE CREW.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo_header">
+            <a href="../index.html" class="logo_Northside">NORTHSIDE CREW</a>
+        </div>
+        <ul class="navigate_header">
+            <li><a href="../index.html" class="title_header">HOME</a></li>
+            <li><a href="./Top.html" class="title_header">TOP</a></li>
+            <li><a href="./Bottom.html" class="title_header">BOTTOM</a></li>
+            <li><a href="./Accessories.html" class="title_header">ACCESSORIES</a></li>
+            <li><a href="./Sale.html" class="title_header">SALE</a></li>
+        </ul>
+        <ul class="tools_header">
+            <li><a href="Register.html"><i class="fa-solid fa-user"></i></a></li>
+            <li><a href="Cart.html"><i class="fa-solid fa-briefcase icon_while"></i></a></li>
+            <li><i class="fa-solid fa-magnifying-glass icon_while"></i></li>
+        </ul>
+    </header>
+
+    <div class="content">
+        <div class="content_register">
+            <!-- Đăng nhập -->
+            <div class="login_register register_content">
+                <h1 class="title_regiter">ĐĂNG NHẬP</h1>
+                <div class="contentResgirer_item">
+                    <input type="email" id="login-email" class="input_login" placeholder="Email" required>
+                    <input type="password" id="login-password" class="input_login" placeholder="Mật khẩu" required>
+                </div>
+                <button class="btn_login_register" onclick="loginUser()">Đăng nhập</button>
+            </div>
+
+            <!-- Đăng ký -->
+            <div class="box_register register_content">
+                <h1 class="title_regiter">ĐĂNG KÝ</h1>
+                <div class="contentResgirer_item">
+                    <div class="name_resgiter">
+                        <input type="text" id="first-name" class="input_regiter_name" placeholder="Họ" required>
+                        <input type="text" id="last-name" class="input_regiter_name" placeholder="Tên" required>
+                    </div>
+                    <input type="email" id="register-email" class="input_login" placeholder="Email" required>
+                    <input type="password" id="register-password" class="input_login" placeholder="Mật khẩu" required>
+                </div>
+                <button class="btn_login_register" onclick="registerUser()">Đăng ký</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function registerUser() {
+            const firstName = document.getElementById("first-name").value.trim();
+            const lastName = document.getElementById("last-name").value.trim();
+            const email = document.getElementById("register-email").value.trim();
+            const password = document.getElementById("register-password").value;
+
+            if (!firstName || !lastName || !email || !password) {
+                alert("Vui lòng điền đầy đủ thông tin!");
+                return;
+            }
+
+            const fullName = firstName + " " + lastName;
+
+            localStorage.setItem("user", JSON.stringify({ fullName, email, password }));
+            alert("Đăng ký thành công.");
+            window.location.href = "../profile.html";
+            
+        }
+
+        function loginUser() {
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-password").value;
+
+            const storedUser = JSON.parse(localStorage.getItem("user"));
+
+            if (!storedUser) {
+                alert("Không tìm thấy tài khoản. Vui lòng đăng ký trước.");
+                return;
+            }
+
+            if (storedUser.email === email && storedUser.password === password) {
+                alert("Đăng nhập thành công!");
+                window.location.href = "../index.html";
+            } else {
+                alert("Email hoặc mật khẩu không đúng.");
+            }
+        }
+    </script>
+</body>
+</html>
